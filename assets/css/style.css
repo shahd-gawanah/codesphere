@@ -1,0 +1,2088 @@
+/* =========================================================
+   CodeSphere Modern Custom Styles (Glow, Grids & Tech Backgrounds)
+   ========================================================= */
+
+:root {
+    --primary: #8b5cf6;
+    --primary-hover: #7c3aed;
+    --accent: #ec4899;
+    --bg-light: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --shadow-glow: 0 20px 25px -5px rgba(139, 92, 246, 0.25), 0 8px 10px -6px rgba(236, 72, 153, 0.2);
+}
+
+/* إخفاء الـ Placeholder فور الضغط على حقل الإدخال أو التركيز عليه */
+input:focus::placeholder,
+textarea:focus::placeholder,
+.auth-container input:focus::placeholder, 
+.register-container input:focus::placeholder, 
+.login-container input:focus::placeholder,
+.profile-card input:focus::placeholder,
+.dashboard-card input:focus::placeholder {
+    color: transparent !important;
+    opacity: 0 !important;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* تنسيق وتثبيت النافبار العام */
+.custom-navbar {
+    background: rgba(15, 23, 42, 0.95) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 1050;
+    margin-bottom: 0 !important;
+}
+
+/* لون الروابط وتأثير الـ Hover */
+.navbar-nav .nav-link {
+    color: #cbd5e1 !important;
+    font-weight: 600;
+    padding: 8px 14px !important;
+    transition: all 0.3s ease;
+    white-space: nowrap !important;
+    border-radius: 8px;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #38bdf8 !important;
+    background: rgba(56, 189, 248, 0.08);
+}
+
+/* تلوين الرابط النشط (Active) ليتطابق مع ألوان التحكم والملف الشخصي */
+.navbar-nav .nav-link.active {
+    color: #38bdf8 !important;
+    background: rgba(56, 189, 248, 0.15) !important;
+    font-weight: 700;
+}
+.custom-navbar, .navbar, header.navbar {
+    background: rgba(15, 23, 42, 0.95) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    position: sticky !important; /* تثبيت النافبار أعلى الشاشة أثناء التمرير */
+    top: 0;
+    z-index: 1050;
+    margin-bottom: 0 !important;
+    padding: 12px 0 !important;
+}
+/* تجاوب الشاشات المتوسطة والصغيرة (منع تكسر المحتوى وتثبيت القائمة المنسدلة) */
+@media (max-width: 1199px) {
+    .custom-navbar .navbar-collapse {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(15, 23, 42, 0.98);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        padding: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        border-radius: 0 0 16px 16px;
+    }
+}
+/* ضبط لون العناوين في الأقسام لتكون واضحة ومقروءة تماماً */
+h2, h3, .section-title, .courses-heading {
+    color: #ffffff !important;
+}
+/* تنسيقات صفحة من نحن */
+.about-page-body {
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* الحاوية الرئيسية لصفحة من نحن والزر */
+.about-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* مسافة متناسقة وعمودية بين الزر والبطاقة */
+}
+
+/* حاوية زر العودة للرئيسية */
+.contact-back-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start; /* يبدأ من اليمين في لغة الموقع RTL */
+}
+
+.back-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.back-home-link:hover {
+    color: #bae6fd;
+    background: rgba(15, 23, 42, 0.95);
+}
+
+/* بطاقة المحتوى الأساسية */
+.about-card-custom {
+    background: rgba(15, 23, 42, 0.95);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    color: #fff;
+    width: 100%;
+}
+
+.about-page-title {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    text-align: right;
+    color: #38bdf8;
+}
+
+.about-page-content .about-para {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+
+/* ==========================================
+   التوافق مع أحجام الشاشات الثلاثة
+   ========================================== */
+
+/* 1. الشاشات الكبيرة / الديسكتوب (أكبر من 992px) */
+@media (min-width: 992px) {
+    .about-container {
+        max-width: 850px;
+    }
+}
+
+/* 2. الأجهزة اللوحية / التابلت (من 576px إلى 991px) */
+@media (min-width: 576px) and (max-width: 991px) {
+    .about-container {
+        max-width: 90%;
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .about-card-custom {
+        padding: 30px;
+    }
+
+    .about-page-title {
+        font-size: 1.6rem;
+    }
+
+    .about-page-content .about-para {
+        font-size: 1rem;
+    }
+}
+
+/* 3. الهواتف الذكية / الموبايل (أقل من 576px) */
+@media (max-width: 575px) {
+    .about-container {
+        width: 100%;
+        margin: 10px auto;
+        padding: 0 10px;
+        gap: 15px;
+    }
+
+    .about-card-custom {
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .about-page-title {
+        font-size: 1.35rem;
+        text-align: center;
+    }
+
+    .about-page-content .about-para {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* توسيط زر العودة في شاشات الموبايل ليكون شكله أجمل وأسهل للنقر */
+    .contact-back-wrapper {
+        justify-content: center;
+    }
+}
+.contact-container{
+    max-width: 800px;
+    margin: 20px, auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.contact-card-custom{
+    background: rgba(15, 23, 42, 0.95);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    -webkit-background-filter:blur(12px);
+    border: 1px solid rgba(225, 225, 225, 0.1);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0,0, rgba(0, 0, 0, 0.5));
+    color: #fff;
+    width: 100%;
+}
+.contact-page-title{
+    font-size: 2rem;
+    margin-bottom: 25px;
+    text-align: right;
+    color: #38bdf8;
+    font-weight: 700;
+}
+/* ضبط حاوية النموذج لتأخذ عرض متناسق */
+.contact-form {
+    width: 100%;
+}/* تنسيق بطاقات قنوات الاتصال للشاشات المختلفة وتجاوب الموبايل */
+.contact-channel-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px 14px;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    overflow: hidden;
+}
+
+.contact-channel-card:hover {
+    background: rgba(56, 189, 248, 0.1);
+    border-color: rgba(56, 189, 248, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.2);
+}
+
+/* عكس ترتيب العناصر في الشاشات الصغيرة لتكون الأيقونة باليمين والنصوص بجانبها */
+.contact-channel-card .icon-box {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    order: 1; /* تأكيد مكان الأيقونة */
+    margin-right: 0;
+    margin-left: 12px;
+}
+
+.contact-channel-card .channel-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    text-align: right;
+    order: 2;
+    overflow: hidden;
+}
+
+.contact-channel-card .channel-title {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.contact-channel-card .channel-value {
+    font-size: 0.85rem;
+    color: #f1f5f9;
+    font-weight: 700;
+    direction: ltr; /* لضمان عرض الروابط والإيميلات بالاتجاه الصحيح برمجياً */
+    text-align: right;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* سهم الانتقال */
+.contact-channel-card .arrow-icon {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    order: 3;
+    flex-shrink: 0;
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+    transform: rotate(180deg); /* تدوير السهم ليناسب الاتجاه العربي */
+}
+
+.contact-channel-card:hover .arrow-icon {
+    color: #38bdf8;
+    transform: rotate(180deg) translateX(3px);
+}
+
+/* تنسيق إضافي لتصغير الحشوات في الشاشات الضيقة جداً */
+@media (max-width: 576px) {
+    .about-card-custom {
+        padding: 15px !important;
+    }
+    
+    .contact-channel-card {
+        padding: 10px 12px;
+    }
+    
+    .contact-channel-card .channel-value {
+        font-size: 0.78rem;
+    }
+}
+/* جعل جميع حقول الإدخال ونص الرسالة تأخذ عرض البطاقة كاملاً وبشكل عمودي مرتب */
+.contact-form .mb-3,
+.contact-form .form-group,
+.contact-form .input-group {
+    width: 100%;
+    margin-bottom: 20px !important;
+}
+.contact-form-fixed .form-control {
+    width: 100% !important;
+    display: block !important;
+    background: rgba(15, 23, 42, 0.8) !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+    color: #f1f5f9 !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+}
+
+.contact-form-fixed .form-label {
+    display: block !important;
+    text-align: right !important;
+    color: #f1f5f9 !important;
+    font-weight: 600 !important;
+    margin-bottom: 6px !important;
+}
+.contact-form .form-control::placeholder{
+    color: #94a3b8 !important;
+}
+.contact-form .form-control:focus{
+    background: rgba(15, 23, 42, 0.95) !important;
+    border-color: #38bdf8 !important;
+    outline: none !important;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.35) !important;
+}
+.contact-form .btn-submit_coustom{
+    background: linear-gradient(135deg), #38bdf8, #2563eb;
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 12px;
+    width: 100%;
+    transition: all .3s ease;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+}
+.contact-form .btn-submit_coustom:hover{
+    background: linear-gradient(135deg, #0284c7, #1d4ed8);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(56, 189, 248, 0.4);
+}
+@media(max_width:575px){
+    .contact-container{
+        padding: 0 10px;
+        margin: 10px auto;
+    }
+    .contact-card-custom{
+        padding: 20px;
+    }
+    .contact-page-title{
+        font-size: 1.5rem;
+        text-align: center;
+    }
+}
+/* خلفية عامة لكل الصفحات مستوحاة من مواقع البرمجة والتقنية (Coding Background Pattern) */
+body {
+    background-color: #0b0f19;
+    background-image: 
+        linear-gradient(rgba(11, 15, 25, 0.92), rgba(11, 15, 25, 0.92)), 
+        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
+    color: #f1f5f9;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* إلغاء التوسيط المزعج وجعل الصفحة تبدأ من الأعلى */
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* الحاوية الرئيسية والشبكات */
+.main-container {
+    max-width: 1500px;
+    margin: 20px auto;
+    padding: 0 25px;
+    flex: 1;
+ 
+}
+
+/* فرض شبكة متجاوبة صحيحة ومنع الانضغاط */
+.courses-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 2rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    
+}
+
+/* إجبار كرت الكورس على أخذ مساحته الطبيعية وعدم الانكماش */
+.courses-grid .course-card, 
+.courses-grid > div {
+    min-width: 0 !important; /* مهم جداً لمنع انهيار عناصر الجريد */
+    width: 100% !important;
+    flex: unset !important;
+}
+
+/* ميديا كويري للتجاوب الدقيق مع الشاشات */
+@media (max-width: 1200px) {
+    .courses-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .courses-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* تصميم الكرت الرئيسي */
+.custom-card {
+    background: rgba(30, 41, 59, 0.85);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.custom-card:hover {
+    transform: translateY(-10px) scale(1.015);
+    box-shadow: var(--shadow-glow);
+    border-color: rgba(6, 182, 212, 0.5);
+}
+
+.card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    background-color: #0f172a;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.custom-card:hover .card-img-wrapper img {
+    transform: scale(1.1);
+}
+
+.card-body-custom {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-title-custom {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+    transition: color 0.3s ease;
+}
+
+.custom-card:hover .card-title-custom {
+    color: var(--accent);
+}
+
+.card-desc-custom {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    flex-grow: 1;
+    margin-bottom: 1.25rem;
+}
+
+.btn-gradient {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #ffffff !important;
+    border: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+.btn-gradient:hover {
+    background: linear-gradient(135deg, #4338ca, #0891b2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.45);
+}
+/* =========================================================
+1. الإعدادات العامة لصفحة الكورس والخلفيات
+   ========================================================= */
+body {
+    background-color: #0b0f19; /* خلفية الصفحة الموحدة */
+    color: #f8fafc;
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow-x: hidden; /* لمنع أي تمرير أفقي مزعج */
+}
+
+.course-page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* =========================================================
+2. القسم العلوي (Hero & Index Grid)
+   ========================================================= */
+.course-hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    align-items: start;
+    margin-bottom: 40px;
+}
+
+.course-header-card,
+.content-index {
+    background: rgba(30, 41, 59, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.course-img-box img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 15px;
+}
+
+.course-main-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #f8fafc;
+    word-break: break-word;
+}
+
+.badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.badge-tag, .badge-career {
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+/* =========================================================
+3. فهرس المحتوى (Sidebar Index)
+   ========================================================= */
+.content-index h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+.index-item {
+    display: block;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.95s;
+    border: 1px solid transparent;
+}
+
+.index-item:hover, .index-item.active {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    border-color: rgba(56, 189, 248, 0.3);
+    transform: translateX(-5px);
+}
+
+.part-label {
+    font-weight: bold;
+    margin-left: 8px;
+    color: #38bdf8;
+}
+
+.back-btn {
+    background: rgba(239, 68, 68, 0.1) !important;
+    color: #f87171 !important;
+    border-color: rgba(239, 68, 68, 0.2) !important;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* =========================================================
+4. الأقسام التفصيلية (Course Sections)
+إلغاء خلفيات الأجزاء 3 و 4 وجعلها معتمدة على جسم الصفحة
+   ========================================================= */
+.course-section {
+    background: rgba(30, 41, 59, 0.7);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* إلغاء أي صور خلفية للأجزاء الثالث والرابع تماماً بناءً على طلبك */
+.tech-bg-3, .tech-bg-4, .external-links {
+    background-image: none !important;
+    background: rgba(30, 41, 59, 0.7) !important;
+}
+
+.course-section h2 {
+    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.code-box {
+    background: #0f172a;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    direction: ltr; /* لضمان قراءة الأكواد البرمجية بشكل صحيح */
+    text-align: left;
+}
+
+.code-box pre {
+    margin: 0;
+    color: #38bdf8;
+    font-family: monospace;
+}
+
+/* روابط الجزء الثالث */
+.external-links a {
+    display: block;
+    padding: 12px 20px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #38bdf8;
+    text-decoration: none;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    transition: 0.3s;
+}
+
+.external-links a:hover {
+    background: rgba(56, 189, 248, 0.15);
+    padding-right: 25px;
+}
+
+/* =========================================================
+5. قسم التعليقات والتقييمات
+   ========================================================= */
+.comment-card {
+    background: rgba(15, 23, 42, 0.6);
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.comment-user-name {
+    color: #f8fafc;
+}
+
+.delete-btn {
+    color: #ef4444;
+    font-size: 0.85rem;
+    text-decoration: none;
+    background: rgba(239, 68, 68, 0.1);
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    color: #475569;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #fbbf24;
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #fff;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+.form-input:focus, .form-textarea:focus {
+    border-color: #38bdf8;
+    outline: none;
+}
+
+.btn-gradient {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.btn-gradient:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   6. التجاوب الكامل مع الشاشات الصغيرة (Mobile & Tablets)
+   ========================================================= */
+@media (max-width: 992px) {
+    .course-page-container {
+    width: 100%;
+        padding: 15px 10px;
+    }
+
+    /* تحويل الشبكة العلوية إلى عمود واحد متناسق */
+    .course-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .course-header-card,
+    .content-index,
+    .course-section {
+        padding: 20px 15px;
+        border-radius: 16px;
+    }
+
+    .course-main-title {
+        font-size: 1.4rem;
+    }
+
+    .badges-row {
+        gap: 6px;
+    }
+
+    .badge-tag, .badge-career {
+        font-size: 0.75rem;
+        padding: 5px 10px;
+    }
+
+    /* ضمان عدم خروج العناوين أو النصوص عن الشاشة */
+    h1, h2, h3, p {
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+}
+/* =========================================================
+   تنسيقات الهيدر الكامل، أزرار المصادقة، شريط البحث، لوحة التحكم والملف الشخصي
+   ========================================================= */
+/* ==========================================
+   1. تنسيق شريط التنقل العلوي (Navbar Header)
+   ========================================== */
+.navbar, header.navbar {
+    background: rgba(15, 23, 42, 0.85) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 12px 0 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* تنسيق شعار الموقع في الهيدر (Brand) */
+.navbar-brand, .logo-text {
+    color: #ffffff !important;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, #38bdf8, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    white-space: nowrap !important;
+}
+
+/* منع تكسر ونزول الكلمات في الروابط والأزرار نهائياً */
+.navbar .nav-link,
+.navbar .btn {
+    white-space: nowrap !important;
+}
+
+/* تنسيق وتزبيط ألوان وتوهج شريط البحث في الهيدر (Search Bar) */
+.navbar input[type="search"], 
+.navbar .search-input, 
+header input[type="text"],
+.navbar-search input {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+    color: #f1f5f9 !important;
+    border-radius: 12px !important;
+    padding: 8px 16px !important;
+    font-size: 0.9rem;
+    transition: all 0.3s ease !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.navbar input[type="search"]::placeholder, 
+.navbar .search-input::placeholder, 
+header input[type="text"]::placeholder,
+.navbar-search input::placeholder {
+    color: #94a3b8 !important;
+}
+
+.navbar input[type="search"]:focus, 
+.navbar .search-input:focus, 
+header input[type="text"]:focus,
+.navbar-search input:focus {
+    background: rgba(15, 23, 42, 0.95) !important;
+    border-color: #38bdf8 !important;
+    outline: none !important;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.35), inset 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+}
+
+
+/* ==========================================
+   2. تنسيق أزرار الهيدر
+   ========================================== */
+.navbar-nav .btn, 
+.navbar .btn-outline-light, 
+.navbar .btn-primary,
+.navbar .btn-danger,
+.header-actions .btn {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    padding: 8px 18px !important;
+    transition: all 0.3s ease !important;
+    font-size: 0.95rem;
+}
+
+/* زر تسجيل الدخول أو الملف الشخصي في الهيدر */
+.navbar .btn-outline-light, .navbar .nav-link.profile-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #f1f5f9 !important;
+}
+
+.navbar .btn-outline-light:hover, .navbar .nav-link.profile-btn:hover {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: #38bdf8 !important;
+    color: #38bdf8 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+}
+
+/* زر تسجيل الخروج أو الأزرار البارزة في الهيدر */
+.navbar .btn-danger, .navbar .logout-btn {
+    background: linear-gradient(135deg, #f43f5e, #e11d48) !important;
+    border: none !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(244, 63, 94, 0.3);
+}
+
+.navbar .btn-danger:hover, .navbar .logout-btn:hover {
+    background: linear-gradient(135deg, #e11d48, #be123c) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(244, 63, 94, 0.4);
+}
+
+
+/* ==========================================
+   3. تحكم القائمة المنسدلة للشاشات المتوسطة والصغيرة
+   ========================================== */
+@media (max-width: 1199px) {
+    .navbar-collapse {
+        background: rgba(15, 23, 42, 0.98) !important;
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px) !important;
+        padding: 20px !important;
+        border-radius: 14px !important;
+        margin-top: 15px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    .navbar-collapse .navbar-nav {
+        width: 100% !important;
+        align-items: stretch !important;
+        margin-bottom: 10px !important;
+    }
+
+    .navbar-collapse .nav-item,
+    .navbar-collapse .nav-link,
+    .navbar-collapse form {
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    .navbar-collapse form.d-flex {
+        justify-content: center !important;
+        margin: 10px 0 !important;
+    }
+
+    .navbar-collapse .d-flex {
+        flex-direction: column !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+
+    .navbar-collapse .d-flex .btn {
+        width: 100% !important;
+    }
+}
+
+/* 3. تنسيق صفحة تسجيل الدخول / التسجيل (Auth & Register Pages المحدثة تماماً) */
+.auth-container, 
+.register-container, 
+.login-container {
+    max-width: 450px;
+    margin: 60px auto;
+    background: rgba(30, 41, 59, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 20px !important;
+    padding: 35px !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 92, 246, 0.15) !important;
+    transition: all 0.3s ease;
+}
+
+.auth-container:hover, 
+.register-container:hover, 
+.login-container:hover {
+    border-color: rgba(139, 92, 246, 0.3) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 92, 246, 0.15) !important;
+}
+
+.auth-container h2, 
+.register-container h2, 
+.login-container h2 {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.auth-container label, 
+.register-container label, 
+.login-container label {
+    color: #cbd5e1;
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* تنسيق حقول الإدخال وقوائم الاختيار في صفحة التسجيل وباقي النماذج بأسلوب ناعم */
+.auth-container input, 
+.register-container input, 
+.login-container input,
+.auth-container select,
+.register-container select,
+.profile-card input,
+.dashboard-card input {
+    background: rgba(15, 23, 42, 0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    transition: all 0.3s ease !important;
+}
+
+.auth-container input:focus, 
+.register-container input:focus, 
+.login-container input:focus,
+.auth-container select:focus,
+.register-container select:focus,
+.profile-card input:focus,
+.dashboard-card input:focus {
+    border-color: var(--primary, #8b5cf6) !important;
+    background: rgba(15, 23, 42, 0.9) !important;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.3) !important;
+    outline: none;
+}
+
+/* النصوص التوضيحية الصغيرة في النماذج */
+.auth-container small, 
+.register-container small, 
+.login-container small,
+form small {
+    color: #94a3b8 !important;
+    font-size: 0.8rem;
+    margin-top: -8px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* زر إرسال نموذج التسجيل الناعم (Submit Button) */
+.auth-container button[type="submit"], 
+.register-container button[type="submit"], 
+.login-container button[type="submit"],
+.auth-container input[type="submit"],
+.register-container input[type="submit"] {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 12px 20px !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    width: 100% !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    transition: all 0.3s ease !important;
+    margin-top: 10px;
+}
+
+.auth-container button[type="submit"]:hover, 
+.register-container button[type="submit"]:hover, 
+.login-container button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+    opacity: 0.95;
+}
+
+/* 4. تنسيق صفحة الملف الشخصي (Profile Page) */
+.profile-card, .user-profile-container {
+    background: rgba(30, 41, 59, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    color: #f1f5f9;
+    margin-top: 30px;
+}
+
+.profile-avatar-box {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px auto;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
+}
+
+.profile-avatar-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* فهرس المحتوى الإبداعي */
+.content-index {
+    background: rgba(30, 41, 59, 0.9);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease;
+}
+
+.content-index:hover {
+    transform: translateY(-5px);
+    border-color: rgba(6, 182, 212, 0.6);
+    box-shadow: 0 15px 35px rgba(79, 70, 229, 0.2), 0 0 25px rgba(6, 182, 212, 0.25);
+}
+
+.content-index h3 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.index-item {
+    display: block;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin-bottom: 14px;
+    text-decoration: none;
+    color: #e2e8f0;
+    font-weight: 600;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.part-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-bottom: 4px;
+    font-weight: 500;
+    transition: color 0.35s ease;
+}
+
+.index-item:hover {
+    background: rgba(6, 182, 212, 0.15);
+    border-color: var(--accent);
+    color: #38bdf8;
+    transform: translateY(-4px) translateX(-4px);
+    box-shadow: 0 10px 25px rgba(6, 182, 212, 0.25);
+}
+
+.index-item:hover .part-label {
+    color: #38bdf8;
+}
+
+.index-item.active {
+    background: linear-gradient(135deg, var(--primary), #4338ca) !important;
+    color: #ffffff !important;
+    border-color: var(--primary-hover) !important;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+    transform: translateY(-4px) translateX(-4px);
+}
+
+.index-item.active .part-label {
+    color: #cbd5e1 !important;
+}
+
+.back-btn {
+    background: rgba(71, 85, 105, 0.6) !important;
+    color: white !important;
+    text-align: center;
+}
+
+.back-btn:hover {
+    background: rgba(51, 65, 85, 0.9) !important;
+    box-shadow: 0 8px 20px rgba(71, 85, 105, 0.3) !important;
+}
+
+/* --- الأقسام السفلية مع إضاءة وخلفيات صور تقنية مدمجة --- */
+.glow-section {
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+/* ==========================================
+   تنسيق الجزء الثالث في الفهرس والمحتوى (External Links)
+   ========================================== */
+.glow-section.external-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #38bdf8 !important;
+    padding: 12px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 8px 8px 8px 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.glow-section.external-links a::before {
+    content: "↗";
+    font-size: 1.1rem;
+    color: var(--accent);
+    transition: transform 0.3s ease;
+}
+
+.glow-section.external-links a:hover {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.2));
+    border-color: #a855f7;
+    color: #ffffff !important;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(168, 85, 247, 0.35);
+}
+
+.glow-section.external-links a:hover::before {
+    transform: translate(2px, -2px);
+}
+
+.tech-bg-1 {
+    background: linear-gradient(rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.92)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+.tech-bg-2 {
+    background: linear-gradient(rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.92)), url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+.tech-bg-3 {
+    background: linear-gradient(rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.92)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+.tech-bg-4 {
+    background: linear-gradient(rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.92)), url('https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+.glow-section:hover {
+    transform: translateY(-5px);
+    border-color: rgba(6, 182, 212, 0.6);
+    box-shadow: 0 15px 35px rgba(79, 70, 229, 0.2), 0 0 25px rgba(6, 182, 212, 0.25);
+}
+
+.glow-section h2 {
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 12px;
+}
+
+.section-icon {
+    font-size: 1.5rem;
+}
+
+.glow-section p, 
+.glow-section li {
+    color: #cbd5e1;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* التقييمات والأكواد والتعليقات */
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 5px;
+    font-size: 24px;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+.star-rating input {
+    display: none;
+}
+.star-rating label {
+    color: #475569;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.star-rating input:checked ~ label, 
+.star-rating label:hover, 
+.star-rating label:hover ~ label {
+    color: #facc15;
+}
+
+.comment-card {
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.comment-user-name {
+    color: #38bdf8;
+}
+.comment-rating-delete {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.comment-stars {
+    color: #facc15;
+}
+.delete-btn {
+    color: #f87171 !important;
+    font-size: 12px;
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    padding: 2px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+.code-box {
+    background: #090d16;
+    color: #38bdf8;
+    padding: 20px;
+    border-radius: 14px;
+    font-family: 'Courier New', Courier, monospace;
+    direction: ltr;
+    text-align: left;
+    margin-top: 15px;
+    overflow-x: auto;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.7), 0 0 15px rgba(56, 189, 248, 0.15);
+}
+.course-description-text {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: #e2e8f0;
+}
+.comments-list {
+    margin-bottom: 25px;
+}
+.comment-body-text {
+    margin: 8px 0;
+    color: #cbd5e1;
+}
+.no-comments-msg {
+    color: #94a3b8;
+    text-align: center;
+    padding: 15px;
+}
+.add-comment-box {
+    background: rgba(15, 23, 42, 0.9);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.add-comment-title {
+    color: #38bdf8;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+.rating-label-text {
+    margin-bottom: 8px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+.form-group {
+    margin-bottom: 12px;
+}
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    color: #fff;
+}
+
+/* لوحة التحكم والجدول */
+.dashboard-card {
+    background: rgba(30, 41, 59, 0.85);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    padding: 25px;
+    color: #f1f5f9;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(6, 182, 212, 0.5);
+    box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.25), 0 8px 10px -6px rgba(6, 182, 212, 0.2);
+}
+
+.dashboard-card h2 {
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.dashboard-card p {
+    color: #94a3b8;
+}
+
+.dashboard-card strong {
+    color: var(--accent);
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #e2e8f0;
+    margin-top: 15px;
+}
+
+.custom-table th, .custom-table td {
+    padding: 14px 16px;
+    text-align: right;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.custom-table th {
+    background: rgba(15, 23, 42, 0.8);
+    color: #38bdf8;
+    font-weight: 700;
+}
+
+.custom-table tr {
+    transition: background 0.3s ease;
+}
+
+.custom-table tr:hover {
+    background: rgba(6, 182, 212, 0.08);
+}
+
+.action-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 6px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.edit-btn {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.edit-btn:hover {
+    background: #38bdf8;
+    color: #0f172a;
+}
+
+.alert-danger {
+    background: rgba(248, 113, 113, 0.15);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    color: #f87171;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* =========================================================
+   تنسيق صندوق البحث وزر البحث في الهيدر
+   ========================================================= */
+
+/* حاوية شريط البحث بالكامل لتنظيم شكل الإطار والمسافات */
+.navbar form.d-flex .input-group.search-box-wrapper {
+    background: rgba(15, 23, 42, 0.85) !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+    border-radius: 14px !important;
+    padding: 4px !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+/* تأثير التوهج عند النقر أو التركيز داخل شريط البحث */
+.navbar form.d-flex .input-group.search-box-wrapper:focus-within {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.35), inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* تنسيق حقل الكتابة (Input) */
+.navbar form.d-flex .input-group.search-box-wrapper .form-control {
+    background: transparent !important;
+    border: none !important;
+    color: #f1f5f9 !important;
+    box-shadow: none !important;
+    padding: 10px 16px !important;
+    font-size: 0.95rem;
+}
+
+/* تلوين وإخفاء الـ Placeholder عند الكتابة */
+.navbar form.d-flex .input-group.search-box-wrapper .form-control::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+
+.navbar form.d-flex .input-group.search-box-wrapper .form-control:focus::placeholder {
+    color: transparent !important;
+    opacity: 0 !important;
+}
+
+/* تنسيق زر "بحث" مع الأيقونة والمسافات المتناسقة */
+.navbar form.d-flex .input-group.search-box-wrapper .btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 10px 22px !important;
+    font-weight: 600 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* مسافة مريحة وواضحة بين أيقونة العدسة وكلمة بحث */
+    color: #ffffff !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    margin-right: 6px; /* مسافة بسيطة تفصل زر البحث عن حقل الإدخال */
+}
+
+/* تأثير الـ Hover على زر البحث */
+.navbar form.d-flex .input-group.search-box-wrapper .btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.5);
+}
+
+/* جعل الكارد الخارجي هو الوحيد الذي يمتلك الإطار والتنسيق الداكن */
+.card {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 30px;
+}
+
+/* جعل الفورم داخل الكارد شفافاً وبدون أي إطار إضافي */
+.card form, form {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.form-control {
+    background-color: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #f1f5f9;
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+
+.form-control:focus {
+    background-color: rgba(15, 23, 42, 1);
+    border-color: #a855f7;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+    color: #ffffff;
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+label, .form-label, h2, h3, h4, p {
+    color: #f8fafc;
+}
+
+/* تنسيق الأزرار مع تدرج لوني وتأثير هوفر ناعم */
+.btn-primary, button[type="submit"], .btn-success {
+    background: linear-gradient(135deg, #3b82f6, #a855f7);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-weight: 600;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover, button[type="submit"]:hover, .btn-success:hover {
+    background: linear-gradient(135deg, #2563eb, #9333ea);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6);
+}
+/* ==========================================
+   تنسيقات أيقونات لوحة التحكم (Dashboard Icons)
+   ========================================== */
+
+/* أيكونة عنوان لوحة التحكم الرئيسية */
+.dashboard-main-icon {
+    color: #a855f7; /* لون بنفسجي مضيء ومناسب للستايل */
+    margin-left: 8px;
+    font-size: 1.5rem;
+    vertical-align: middle;
+}
+/* تنسيق صفحة من نحن المتناسق مع المشروع */
+.about-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+}
+
+.about-card {
+    background-color: #0f172a; /* لون خلفية بطاقات المشروع الداكنة */
+    border: 1px solid #1e293b; /* لون الإطار المتناسق */
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(168, 85, 247, 0.15); /* تأثير التوهج الخفيف */
+    color: #f8fafc;
+}
+
+.about-card h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #c084fc; /* اللون المُميز (البنفسجي المتوهج) للمنصة */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.about-card p {
+    color: #94a3b8; /* لون النص المريح للعين */
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.about-card p span {
+    color: #c084fc;
+    font-weight: bold;
+}
+
+/* أيكونة عنوان قسم إدارة النظام */
+.system-icon {
+    color: #38bdf8; /* لون أزرق سماوي مضيء */
+    margin-left: 8px;
+    font-size: 1.1rem;
+}
+
+/* تنسيق عام لأيقونات الأزرار داخل لوحة التحكم */
+.dashboard-actions .btn-gradient,
+.system-admin-box .btn-gradient {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* مسافة مرتبة بين الأيكونة والنص */
+}
+
+.btn-icon {
+    font-size: 1rem;
+    color: #ffffff;
+    opacity: 0.9;
+}
+
+/* تنسيق خاص لأيكونة زر إدارة المستخدمين */
+.btn-custom-size .btn-icon {
+    color: #ffffff;
+}
+
+/* ==========================================
+تنسيق مجموعة الأزرار في لوحة التحكم
+   ========================================== */
+
+.system-admin-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 25px;
+    border-radius: 16px;
+    border: none !important; /* لضمان عدم وجود أي بوردر داخلي */
+    box-shadow: none !important;
+    margin-bottom: 20px;
+}
+
+
+/* إزالة أي بوردرات أو خطوط فاصلة داخلية نهائياً */
+.glow-section hr, 
+.system-admin-box hr,
+.glow-section::before,
+.glow-section::after {
+    display: none !important;
+}
+
+.system-admin-title {
+    color: #ffffff !important;
+    font-weight: 700;
+    margin-bottom: 5px;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+    font-size: 1.2rem;
+}
+
+/* تفتيح خط جملة الوصف ليصبح أبيض ناصعاً وواضحة جداً */
+.system-admin-box .text-muted {
+    color: #f1f5f9 !important;
+    opacity: 0.95;
+    font-weight: 500;
+}
+
+.dashboard-actions-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+/* تنسيق مجموعة الأزرار داخل لوحة التحكم */
+.dashboard-actions-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* تنسيق الأزرار داخل اللوحة بدون التدرج اللوني القديم */
+.dashboard-actions-group .btn-custom-size {
+    background: rgba(30, 41, 59, 0.7) !important;
+    color: #38bdf8 !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+    padding: 12px 20px !important;
+    border-radius: 12px !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-weight: bold !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* تأثير التمرير (Hover) على الأزرار */
+.dashboard-actions-group .btn-custom-size:hover {
+    background: rgba(56, 189, 248, 0.15) !important;
+    border-color: rgba(56, 189, 248, 0.6) !important;
+    color: #f8fafc !important;
+    transform: translateY(-2px) !important;
+}
+.btn-custom-size {
+    padding: 10px 18px !important;
+    font-size: 0.9rem !important;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+/* تنسيقات صفحة من نحن */* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0b0f19;
+    color: #f8fafc;
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-container {
+    width: 100%;
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* تنسيق زر العودة للرئيسية ليكون في الأعلى بثبات وأناقة */
+.about-back-wrapper {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.back-home-link {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+    padding: 10px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.back-home-link:hover {
+    background: rgba(56, 189, 248, 0.25);
+    color: #ffffff;
+    transform: translateX(-5px);
+    box-shadow: 0 6px 15px rgba(56, 189, 248, 0.3);
+}
+
+.back-home-link i {
+    margin-left: 8px;
+    font-size: 14px;
+}
+   
+.back-home-link {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+/* بطاقة المحتوى الرئيسية */
+.about-card-custom {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+    padding: 50px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* عنوان الصفحة */
+.about-page-title {
+    color: #38bdf8;
+    font-size: 30px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 2px solid rgba(56, 189, 248, 0.2);
+    padding-bottom: 18px;
+    margin-bottom: 30px;
+    text-align: right;
+}
+
+.about-page-title i {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.1);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+/* إعدادات عامة للفقرات */
+.about-page-content {
+    font-size: 1.12rem;
+    line-height: 2.4;
+    text-align: justify;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+}
+
+/* تلوين وتنسيق كل فقرة بشكل مستقل في الـ CSS لتصبح جذابة ومميزة */
+.about-para {
+    margin-bottom: 25px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.about-para:hover {
+    transform: translateY(-2px);
+}
+
+/* الفقرة الأولى (مرحباً بكم...) - لون هادئ مع خلفية شفافة خفيفة وتحديد جانبي */
+.about-para.para-1 {
+    color: #e2e8f0;
+    background: rgba(56, 189, 248, 0.05);
+    border-right: 4px solid #38bdf8;
+}
+
+/* الفقرة الثانية (نؤمن في CodeSphere...) - لون يميل للأزرق السماوي الفاتح */
+.about-para.para-2 {
+    color: #cbd5e1;
+    background: rgba(125, 211, 252, 0.04);
+    border-right: 4px solid #7dd3fc;
+}
+
+/* الفقرة الثالثة (نقدم كورسات تعليمية...) - لون متناسق مع لمسة مميزة لختام النص */
+.about-para.para-3 {
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.02);
+    border-right: 4px solid #34d399; /* لون أخضر هادئ يعبر عن الانضمام وبداية الرحلة */
+    margin-bottom: 0;
+}
+
+/* التجاوب التام مع الشاشات الصغيرة (الموبايل والأجهزة اللوحية) */
+@media (max-width: 768px) {
+    .about-container {
+        margin: 15px auto;
+        padding: 0 15px;
+    }
+    
+    .about-card-custom {
+        padding: 25px 20px;
+        border-radius: 14px;
+    }
+    
+    .about-page-title {
+        font-size: 22px;
+        gap: 10px;
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+    }
+    
+    .about-page-title i {
+        padding: 8px;
+        font-size: 18px;
+    }
+    
+    .about-page-content {
+        font-size: 0.98rem;
+        line-height: 2.1;
+    }
+    
+    .about-para {
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+    
+}
+.password-wrapper {
+    position: relative !important;
+    display: block !important;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100% !important;
+    padding-right: 45px !important;
+    padding-left: 12px !important;
+    box-sizing: border-box;
+}
+
+.password-wrapper .toggle-password {
+    position: absolute !important;
+    right: 8px !important;
+    left: auto !important;
+    top: 50% !important;
+    transform: translateY(-50%);
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 36px !important;
+    height: 36px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    cursor: pointer;
+    z-index: 10 !important;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.password-wrapper .toggle-password:hover {
+    color: #3b82f6;
+}
+
+.password-wrapper .toggle-password svg {
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid #10b981;
+    color: #6ee7b7;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    text-align: center;
+}

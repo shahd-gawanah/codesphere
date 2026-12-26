@@ -1,0 +1,14 @@
+:root {
+    --dark-bg: #0f172a;
+    --card-bg: #1e293b;
+    --accent-blue: #3b82f6;
+    --accent-emerald: #10b981;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: #f8fafc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
